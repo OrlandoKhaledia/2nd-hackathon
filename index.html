@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Iyigishe AI — AI Study Buddy</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <h1>Iyigishe AI</h1>
+        <p class="tag">Your AI Study Buddy — instant flashcards from notes</p>
+      </div>
+      <nav class="nav">
+        <a href="#how">How it works</a>
+        <a href="#generator">Generator</a>
+        <a href="#mvp">MVP Ideas</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h2>Turn notes into study-ready flashcards in seconds</h2>
+          <p>Paste your lecture notes, click generate, and let our AI produce quiz questions that become interactive flip-cards.</p>
+          <div class="cta-row">
+            <a class="btn primary" href="#generator"><i class="fa-solid fa-flashlight"></i> Try Generator</a>
+            <a class="btn ghost" href="#mvp">See MVPs</a>
+          </div>
+        </div>
+        <div class="hero-image">
+          <img src="https://i.ibb.co/cc2KGRsV/freepik-the-style-is-candid-image-photography-with-natural-97486.png" alt="students studying" />
+        </div>
+      </div>
+    </section>
+    <section id="generator" class="generator container">
+      <h3>AI Flashcard Generator</h3>
+      <p class="muted">Paste a chunk of notes (lecture, textbook, or summary). Our backend asks Hugging Face to generate questions & answers — then the browser turns them into interactive flashcards.</p>
+      <form id="notesForm" class="notes-form">
+        <label for="notes">Paste your notes</label>
+        <textarea id="notes" placeholder="Paste notes here..." rows="8"></textarea>
+        <div class="form-actions">
+          <select id="qty">
+            <option value="3">Generate 3 cards</option>
+            <option value="5" selected>Generate 5 cards</option>
+            <option value="8">Generate 8 cards</option>
+          </select>
+          <button id="generateBtn" class="btn primary" type="submit"><i class="fa-solid fa-robot"></i> Generate</button>
+        </div>
+      </form>
+      <div id="status" class="status muted"></div>
+      <section id="cardsArea" class="cards-area" aria-live="polite"></section>
+      <div class="save-hint muted small">Cards are saved to your SQLite DB for reuse.</div>
+    </section>
+    <section id="how" class="how container">
+      <h3>How it works</h3>
+      <ol>
+        <li><strong>Paste notes:</strong> Frontend sends text to Flask.</li>
+        <li><strong>AI:</strong> Flask calls Hugging Face to generate questions.</li>
+        <li><strong>Build cards:</strong> Browser receives questions and renders flip-cards.</li>
+      </ol>
+    </section>
+    <section id="mvp" class="mvp container">
+      <h3>Hackathon focus — Possible MVPs (SDG 4)</h3>
+      <ul class="mvp-list">
+        <li><strong>AI Study Buddy</strong> — Flashcard Generator</li>
+        <li><strong>AI Quiz Maker</strong> — MCQs + instant grading</li>
+        <li><strong>Summary Generator</strong> — Short summaries</li>
+        <li><strong>Glossary Builder</strong> — Auto extract keywords + defs</li>
+        <li><strong>Essay Feedback</strong> — Quick grammar & improvement suggestions</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>© Iyigishe Hackathon • Built for learners • Sudanese Pound symbol: <span class="money">£SDG</span></p>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
